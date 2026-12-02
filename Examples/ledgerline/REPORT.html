@@ -102,8 +102,8 @@ code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   overflow-wrap:break-word;word-break:normal}
 td code{background:transparent;padding:0}
 td.loc code,td.probe code{background:var(--tomb-bg);padding:2px 5px;display:inline;max-width:none}
-blockquote{margin:12px 0;padding:11px 15px;border-left:3px solid var(--open);
-  background:var(--open-bg);border-radius:0 8px 8px 0;font-size:13.5px}
+blockquote{margin:12px 0;padding:11px 15px;border:1px solid var(--line);
+  background:var(--open-bg);border-radius:8px;font-size:13.5px}
 .codeblock{margin:14px 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--tomb-bg)}
 .diagram-label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
   padding:8px 13px;border-bottom:1px solid var(--line);font-weight:650}
@@ -230,6 +230,10 @@ details.fold>summary::before,details.planegroup>summary::before{content:"\25B8";
 details[open]>summary::before{transform:rotate(90deg)}
 details.fold>summary:hover .foldh,details.planegroup>summary:hover .foldh{color:var(--accent)}
 .foldh{font-size:16px;font-weight:650}
+.corr{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0}
+.corrhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:13px}
+.corrbody>div{margin:5px 0;font-size:14px;line-height:1.5}
+.corrbody .muted{display:inline-block;min-width:104px;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 .foldbody{padding:2px 24px 20px}
 .foldbody.doc>*:first-child{margin-top:0}
 .pgbody{padding:2px 16px 14px}
@@ -241,7 +245,6 @@ details.fold>summary:hover .foldh,details.planegroup>summary:hover .foldh{color:
 .gbadge.b1{background:var(--uca);color:#fff;border-color:var(--uca)}
 .foldhint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 /* what's at stake — the human layer */
-.stake{border-left:3px solid var(--accent)}
 .stake>.lede{font-size:14.5px}
 ul.stakelist{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:7px}
 ul.stakelist li{padding:10px 14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;font-size:13.5px;line-height:1.55}
@@ -250,7 +253,6 @@ ul.stakelist li{padding:10px 14px;background:var(--bg);border:1px solid var(--li
 table.hz th:nth-child(3),table.hz td:nth-child(3),table.hz th:nth-child(4),table.hz td:nth-child(4){text-align:center;white-space:nowrap;width:1%}
 .hcount{display:inline-block;font-weight:750;min-width:24px;padding:1px 9px;border-radius:20px;background:var(--uca-bg);color:var(--uca);border:1px solid var(--uca)}
 /* where to focus — the prioritization view */
-.focus{border-left:3px solid var(--uca)}
 .focuscards{display:grid;gap:10px;margin:10px 0 4px}
 .fcard{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:11px}
 .frank{font-weight:750;font-size:19px;color:var(--uca);text-align:center;line-height:1.15}
@@ -269,15 +271,12 @@ table.hz th:nth-child(3),table.hz td:nth-child(3),table.hz th:nth-child(4),table
 .sfh{font-size:13px!important;color:var(--muted)}
 /* trust / peer-review scorecard */
 .notreviewed{background:var(--uca-bg);border:1px solid var(--uca);color:var(--uca);border-radius:11px;padding:14px 18px;margin:16px 0;font-size:13.5px}
-.trust{border-left:3px solid var(--ok,#16a34a)}
-.trust.warn{border-left-color:var(--uca)}
 .trustgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 4px}
 .tstat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .tstat .v{font-size:22px;font-weight:750;line-height:1.1}
 .tstat .k{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
 .tstat .k .muted{font-size:10.5px}
 /* STPA primer + glossary */
-.primer{border-left:3px solid var(--accent)}
 .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
 .chip-l{font-weight:650;font-size:12.5px;padding:3px 10px;border-radius:7px;background:var(--bg);border:1px solid var(--line)}
 .chain .arw{font-size:11px;color:var(--muted)}
@@ -490,6 +489,7 @@ dl.glossary dd{margin:0;color:var(--ink);line-height:1.5}
 <h2>What to do with this</h2>
 <p>A composed upgrade is not a new finding — it is the same finding, correctly rated. Set the composed reachability in <code>remediation.json</code> and re-run <code>stpa plan</code>, or record why the chain does not hold (a control between the two links that neither finding mentions). Leaving a composed upgrade unaddressed is how a report ships an R3 that is really an R0.</p></div></details></section>
 <section id="constraints"><details class="fold"><summary><span class="foldh">7 · What must hold to stop it — security constraints</span></summary><div class="foldbody doc"><div class="tablewrap"><table><thead><tr><th>ID</th><th>Constraint</th><th>Probe</th></tr></thead><tbody><tr><td><strong>SC-1</strong></td><td>An authorization decision MUST NOT rely on an <code>orgId</code> claim without confirming current membership.</td><td>Test: remove a member, then call an invoice route with their pre-removal token → 403.</td></tr><tr><td><strong>SC-2</strong></td><td>A pay-link token MUST NOT remain valid after the invoice is paid or voided.</td><td>Test: pay an invoice, re-fetch by token → 410.</td></tr><tr><td><strong>SC-3</strong></td><td>The invoice service MUST NOT trust an <code>orgId</code> header that a client could set.</td><td>Test: send the header directly, bypassing the gateway → rejected.</td></tr><tr><td><strong>SC-4</strong></td><td>A staff impersonation session MUST NOT be established without a recorded reason visible to the impersonated organisation.</td><td>Assert an org-readable audit row exists for every session with <code>staff: true</code>.</td></tr><tr><td><strong>SC-5</strong></td><td>The webhook dispatcher MUST NOT connect to an address outside the public-internet ranges, resolved <strong>at dispatch time</strong>.</td><td>Test: configure a hostname that resolves to 169.254.169.254 at dispatch → connection refused and logged.</td></tr><tr><td><strong>SC-6</strong></td><td>Pay-link fetches MUST be recorded with source and timestamp.</td><td>Assert a row exists per fetch; alert on N fetches from distinct sources for one invoice.</td></tr></tbody></table></div></div></details></section>
+
 
 <section id="grid" class="block"><h2>8 · Unsafe control actions — the full enumeration</h2>
 <p>The exhaustive backing for the scenarios above: every control action considered against all four UCA types — <strong>32</strong> cells. A cell resolves as a finding bound to a declared control-structure element, or as a tombstone with a written reason. Both are results; an open cell is not.</p>

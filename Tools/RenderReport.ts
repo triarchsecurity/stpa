@@ -918,8 +918,8 @@ code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   overflow-wrap:break-word;word-break:normal}
 td code{background:transparent;padding:0}
 td.loc code,td.probe code{background:var(--tomb-bg);padding:2px 5px;display:inline;max-width:none}
-blockquote{margin:12px 0;padding:11px 15px;border-left:3px solid var(--open);
-  background:var(--open-bg);border-radius:0 8px 8px 0;font-size:13.5px}
+blockquote{margin:12px 0;padding:11px 15px;border:1px solid var(--line);
+  background:var(--open-bg);border-radius:8px;font-size:13.5px}
 .codeblock{margin:14px 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--tomb-bg)}
 .diagram-label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
   padding:8px 13px;border-bottom:1px solid var(--line);font-weight:650}
@@ -1061,7 +1061,6 @@ details.fold>summary:hover .foldh,details.planegroup>summary:hover .foldh{color:
 .gbadge.b1{background:var(--uca);color:#fff;border-color:var(--uca)}
 .foldhint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 /* what's at stake — the human layer */
-.stake{border-left:3px solid var(--accent)}
 .stake>.lede{font-size:14.5px}
 ul.stakelist{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:7px}
 ul.stakelist li{padding:10px 14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;font-size:13.5px;line-height:1.55}
@@ -1070,7 +1069,6 @@ ul.stakelist li{padding:10px 14px;background:var(--bg);border:1px solid var(--li
 table.hz th:nth-child(3),table.hz td:nth-child(3),table.hz th:nth-child(4),table.hz td:nth-child(4){text-align:center;white-space:nowrap;width:1%}
 .hcount{display:inline-block;font-weight:750;min-width:24px;padding:1px 9px;border-radius:20px;background:var(--uca-bg);color:var(--uca);border:1px solid var(--uca)}
 /* where to focus — the prioritization view */
-.focus{border-left:3px solid var(--uca)}
 .focuscards{display:grid;gap:10px;margin:10px 0 4px}
 .fcard{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:11px}
 .frank{font-weight:750;font-size:19px;color:var(--uca);text-align:center;line-height:1.15}
@@ -1089,15 +1087,12 @@ table.hz th:nth-child(3),table.hz td:nth-child(3),table.hz th:nth-child(4),table
 .sfh{font-size:13px!important;color:var(--muted)}
 /* trust / peer-review scorecard */
 .notreviewed{background:var(--uca-bg);border:1px solid var(--uca);color:var(--uca);border-radius:11px;padding:14px 18px;margin:16px 0;font-size:13.5px}
-.trust{border-left:3px solid var(--ok,#16a34a)}
-.trust.warn{border-left-color:var(--uca)}
 .trustgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 4px}
 .tstat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .tstat .v{font-size:22px;font-weight:750;line-height:1.1}
 .tstat .k{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
 .tstat .k .muted{font-size:10.5px}
 /* STPA primer + glossary */
-.primer{border-left:3px solid var(--accent)}
 .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
 .chip-l{font-weight:650;font-size:12.5px;padding:3px 10px;border-radius:7px;background:var(--bg);border:1px solid var(--line)}
 .chain .arw{font-size:11px;color:var(--muted)}
